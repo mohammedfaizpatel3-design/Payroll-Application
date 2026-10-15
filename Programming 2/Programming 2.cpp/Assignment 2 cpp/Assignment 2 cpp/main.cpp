@@ -9,6 +9,7 @@
 //For testing filestream, https://www.youtube.com/watch?v=_yk0_o4zWpk&list=PLaatXkJEXKyJ3KnOMlbPE2jCVrHmRULUB&index=3
 
 #include <iostream>
+#include <iostream>
 #include <fstream>
 #include <sstream>
 #include <vector>
@@ -341,6 +342,13 @@ void processPayFile(const string& filename, vector<driverInfo>& drivers)
         emptyJan26(driverFile, drivers);
     }
     
+    for (int i = 0; i < drivers.size(); i++)
+    {
+        drivers[i].setMiles(0);
+        drivers[i].setPayBeforeTax(0);
+        drivers[i].calculateTax();
+    }
+    
     while (getline(infile, line)) //uses the names vector to push the names back into the names vector
     {
         stringstream ss(line); //used to extract id, name and rate in this case from the file.
@@ -400,7 +408,7 @@ void processPayFile(const string& filename, vector<driverInfo>& drivers)
             cout << setw(10) << drivers[i].getMiles();
             cout << setw(10) << fixed << setprecision(2) << drivers[i].getPayBeforeTax(); //Set precision for the 2 digits at the end to make pence or for more payment like look.
             cout << setw(10) << fixed << setprecision(2) << drivers[i].getPayAfterTax();
-            outfile << fixed << setprecision(2) << drivers[i].getPayBeforeTax();
+            outfile << fixed << setprecision(2) << drivers[i].getPayBeforeTax() << " ";
             outfile << fixed << setprecision(2) << drivers[i].getPayAfterTax();
             cout << endl; //easier since theres no hassle with where to put the endl and wprks to create mext line correctly.
         }
@@ -432,6 +440,13 @@ void processApril(vector<driverInfo>& drivers)
     {
         string driverFile = "drivers.txt";
         emptyJan26(driverFile, drivers);
+    }
+    
+    for (int i = 0; i < drivers.size(); i++)
+    {
+        drivers[i].setMiles(0);
+        drivers[i].setPayBeforeTax(0);
+        drivers[i].calculateTax();
     }
     
     while (getline(infile, line))
@@ -503,7 +518,7 @@ void processApril(vector<driverInfo>& drivers)
     
     cout << "========== APRIL 26 PAYROLL RESULTS ===========" << endl;
     cout << left;
-    cout << setw(10) << "ID" << setw(15) << "Name" << setw(10) << "Miles"
+    cout << setw(10) << "ID" << setw(18) << "Name" << setw(10) << "Miles"
          << setw(12) << "Before Tax" << setw(12) << "After Tax" << endl;
     
     for (int i = 0; i < drivers.size(); i++)
