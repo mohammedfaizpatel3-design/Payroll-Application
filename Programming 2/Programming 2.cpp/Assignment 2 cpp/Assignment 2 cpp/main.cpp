@@ -126,7 +126,7 @@ void menuOptions()
     cout << "Select an option below:" << endl;
     spacer();
     cout << "1. Check payroll" << endl;
-    cout << "2. Add payroll (NOT DONE)" << endl;
+    cout << "2. Add payroll" << endl;
     cout << "3. Search payroll" << endl;
     cout << "4. Display sorted drivers" << endl;
     cout << "5. Exit" << endl;
@@ -388,7 +388,7 @@ void processPayFile(const string& filename, vector<driverInfo>& drivers)
         }
     }
     
-    //OUTPUT ALGORITHM!!!
+    //OUTPUT ALGORITHM
     cout << "========== " << filename << " PAYROLL RESULTS ===========" << endl;
     
     string outputFilename = filename.substr(0, filename.length() - 4) + "_output.txt"; //Takes off the last 4 characters of the file name which is, in this case, '.txt'
@@ -409,8 +409,8 @@ void processPayFile(const string& filename, vector<driverInfo>& drivers)
             cout << setw(10) << fixed << setprecision(2) << drivers[i].getPayBeforeTax(); //Set precision for the 2 digits at the end to make pence or for more payment like look.
             cout << setw(10) << fixed << setprecision(2) << drivers[i].getPayAfterTax();
             outfile << fixed << setprecision(2) << drivers[i].getPayBeforeTax() << " ";
-            outfile << fixed << setprecision(2) << drivers[i].getPayAfterTax();
-            cout << endl; //easier since theres no hassle with where to put the endl and wprks to create mext line correctly.
+            outfile << fixed << setprecision(2) << drivers[i].getPayAfterTax() << endl;
+            cout << endl; //easier since theres no hassle with where to put the endl and works to create next line correctly.
         }
         
         outfile.close();
@@ -419,7 +419,6 @@ void processPayFile(const string& filename, vector<driverInfo>& drivers)
     spacer();
     cout << "Press return for main menu." << endl;
     
-    cin.ignore();
     cin.get();
 }
 
@@ -539,7 +538,6 @@ void processApril(vector<driverInfo>& drivers)
     
     spacer();
     cout << "Press return for main menu." << endl;
-    cin.ignore();
     cin.get();
 }
 
@@ -718,6 +716,38 @@ void displaySortedDrivers(const vector<driverInfo>& drivers)
     }
 }
 
+void addFile(vector<driverInfo>& drivers) //The function I didn't add.
+{
+    string filename;
+    
+    cout << "Enter payroll name (e.g. Jan.txt)" << endl;
+    cin >> filename;
+    
+    cinFail();
+    
+    if (filename.length() < 5 || filename.substr(filename.length() - 4) != ".txt")
+    {
+        cout << "file name must end in .txt" << endl;
+        return;
+    }
+    
+    ifstream test(filename);
+    
+    if (!test)
+    {
+        handleError(filename, "File could not be opened");
+        
+        cout << filename << " cannot be opened. Please check the name and try again." << endl;
+        
+        return;
+        
+    }
+    
+    test.close();
+    
+    processPayFile(filename, drivers);
+}
+
 int main()
 {
     ofstream clearLog("errors.txt", ios::trunc);
@@ -776,6 +806,7 @@ int main()
             }
             case 2:
             {
+                addFile(drivers);
                 
                 break;
             }
