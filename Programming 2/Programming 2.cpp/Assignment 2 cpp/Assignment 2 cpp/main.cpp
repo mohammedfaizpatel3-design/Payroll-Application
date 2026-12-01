@@ -716,7 +716,7 @@ void displaySortedDrivers(const vector<driverInfo>& drivers)
     }
 }
 
-void addFile(vector<driverInfo>& drivers) //The function I didn't add.
+void addFile(vector<driverInfo>& drivers) //Function to Add '.txt' files into the payroll.
 {
     string filename;
     
@@ -725,7 +725,7 @@ void addFile(vector<driverInfo>& drivers) //The function I didn't add.
     
     cinFail();
     
-    if (filename.length() < 5 || filename.substr(filename.length() - 4) != ".txt")
+    if (filename.length() < 5 || filename.substr(filename.length() - 4) != ".txt") //if there is no '.txt' in the input.
     {
         cout << "file name must end in .txt" << endl;
         return;
@@ -733,7 +733,7 @@ void addFile(vector<driverInfo>& drivers) //The function I didn't add.
     
     ifstream test(filename);
     
-    if (!test)
+    if (!test) //This is if the file is not found.
     {
         handleError(filename, "File could not be opened");
         
